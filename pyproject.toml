@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hoop-diagram"
-version = "0.0.6"
+version = "0.0.7"
 authors = [
     { name="Yannik T. H. Schelske", email="yannik@yths.de" },
 ]
 description = "Visualize set intersections."
 readme = { file = "README.md", content-type = "text/markdown"}
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
@@ -18,8 +18,8 @@ classifiers = [
 ]
 license = { text = "MIT License"}
 dependencies = [
-    "pillow==12.2.0",
-    "pycairo==1.29.0",
+    "pillow==13.0.0",
+    "pycairo==1.29.2",
 ]
 keywords = ["Visualization", "Set", "Hoop Diagram", "Linear Diagram", "Set Visualization", "SVG"]
 

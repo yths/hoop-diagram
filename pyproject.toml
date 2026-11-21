@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -13,10 +13,10 @@ readme = { file = "README.md", content-type = "text/markdown"}
 requires-python = ">=3.14"
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
 ]
-license = { text = "MIT License"}
+license = "MIT"
+license-files = ["LICENSE.md"]
 dependencies = [
     "pillow==13.0.0",
     "pycairo==1.29.2",

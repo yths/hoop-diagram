@@ -12,14 +12,14 @@ import re
 import shutil
 import subprocess
 import sys
-import tomllib
 import urllib.error
 import urllib.request
 from pathlib import Path
 
+import tomllib
+
 ROOT = Path(__file__).resolve().parent
 PYPROJECT = ROOT / "pyproject.toml"
-REQUIREMENTS = [ROOT / "requirements.txt", ROOT / "requirements-minimal.txt"]
 PIN = re.compile(r"^([A-Za-z0-9._-]+)==(.+)$")
 
 
@@ -45,14 +45,12 @@ def main():
     project = tomllib.loads(text)["project"]
 
     # 1. Pin every dependency to its latest release.
-    pins = {}
     for dep in project["dependencies"]:
         match = PIN.match(dep)
         if not match:
             sys.exit(f"dependency is not pinned with '==': {dep}")
         name, old = match.groups()
         new = pypi(name)["info"]["version"]
-        pins[name] = new
         print(f"{name}: {old}" + (f" -> {new}" if new != old else " (up to date)"))
         text = text.replace(f'"{name}=={old}"', f'"{name}=={new}"')
 
@@ -69,9 +67,6 @@ def main():
         print(f"version: {version} (not yet published)")
 
     PYPROJECT.write_text(text)
-    pinned = "".join(f"{name}=={v}\n" for name, v in pins.items())
-    for path in REQUIREMENTS:
-        path.write_text(pinned)
 
     # 3. Install the new pins and make sure the package still imports.
     py = sys.executable

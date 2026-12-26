@@ -7,12 +7,13 @@ import logging
 import math
 import os
 import pathlib
+import re
 import tempfile
 import webbrowser
 from collections.abc import Hashable, Mapping, Sequence
 from collections.abc import Set as AbstractSet
 from typing import Any
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape, quoteattr
 
 logger = logging.getLogger(__name__)
 
@@ -44,6 +45,10 @@ EXACT_ORDER_LIMIT = 8
 HEURISTIC_STARTS = 16
 # Canvas size of the diagram shown by Jupyter.
 NOTEBOOK_SIZE = (640, 480)
+# Characters that are not allowed in XML documents, even when escaped.
+INVALID_XML = re.compile(
+    "[^\\x09\\x0A\\x0D\\x20-\\uD7FF\\uE000-\\uFFFD\\U00010000-\\U0010FFFF]"
+)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -93,6 +98,16 @@ def _hoop_colors(n: int, palette: Sequence[str]) -> list[str]:
         )
         for i in range(n)
     ]
+
+
+def _text(value: object) -> str:
+    """Text content for an SVG element, with unrepresentable characters replaced."""
+    return escape(INVALID_XML.sub("\ufffd", str(value)))
+
+
+def _attribute(value: str) -> str:
+    """Quoted value for an SVG attribute."""
+    return quoteattr(INVALID_XML.sub("\ufffd", value))
 
 
 def _fmt(value: float) -> str:
@@ -351,10 +366,10 @@ class Hoop:
             rows.append(
                 f'<path d="M{_fmt(x)} {_fmt(y)}'
                 f'h{_fmt(LEGEND_SWATCH_LENGTH * font_size)}" '
-                f'stroke="{colors[i]}"/>'
+                f"stroke={_attribute(colors[i])}/>"
                 f'<text x="{_fmt(text_x)}" '
                 f'y="{_fmt(y + BASELINE_OFFSET * font_size)}"{weight}>'
-                f"{escape(str(element))}</text>"
+                f"{_text(element)}</text>"
             )
         return (
             f'<g font-size="{_fmt(font_size)}" '
@@ -379,7 +394,7 @@ class Hoop:
             labels.append(
                 f'<text x="{_fmt(x + radius * side)}" '
                 f'y="{_fmt(y - radius * math.cos(angle) + baseline)}" '
-                f'text-anchor="{anchor}"{weight}>{escape(self.names[index])}</text>'
+                f'text-anchor="{anchor}"{weight}>{_text(self.names[index])}</text>'
             )
         return f'<g font-size="{_fmt(font_size)}">{"".join(labels)}</g>'
 
@@ -440,7 +455,7 @@ class Hoop:
                 )
                 for start, length in _runs([element in s for s in sets])
             )
-            hoops.append(f'<g stroke="{colors[element]}">{arcs}</g>')
+            hoops.append(f"<g stroke={_attribute(colors[element])}>{arcs}</g>")
 
         spokes = [_spoke(i * sector_step, inner, outer) for i in range(len(sets))]
 
@@ -488,12 +503,12 @@ class Hoop:
             )
 
         background = (
-            f'<rect width="100%" height="100%" fill="{escape(style.background)}"/>'
+            f'<rect width="100%" height="100%" fill={_attribute(style.background)}/>'
             if style.background is not None
             else ""
         )
-        frame_color = escape(style.frame_color)
-        grid_color = escape(style.grid_color)
+        frame_color = _attribute(style.frame_color)
+        grid_color = _attribute(style.grid_color)
         return "\n".join(
             [
                 '<?xml version="1.0" encoding="UTF-8"?>',
@@ -502,20 +517,20 @@ class Hoop:
                 background,
                 f'<g transform="translate({_fmt((diagram_width - side) / 2)} '
                 f'{_fmt((height - side) / 2)}) scale({_fmt(side)})" fill="none">',
-                f'<g stroke="{frame_color}" stroke-width="{style.frame_width}">'
+                f'<g stroke={frame_color} stroke-width="{style.frame_width}">'
                 f"{''.join(frame)}</g>",
-                f'<g stroke="{grid_color}" stroke-width="{style.frame_width}">'
+                f'<g stroke={grid_color} stroke-width="{style.frame_width}">'
                 f"{''.join(grid)}</g>",
-                f'<g stroke="{escape(style.highlight_color)}" '
+                f"<g stroke={_attribute(style.highlight_color)} "
                 f'stroke-opacity="{style.highlight_opacity}">{"".join(bands)}</g>',
                 f'<g stroke-width="{_fmt(hoop_width)}">{"".join(hoops)}</g>',
-                f'<g stroke="{frame_color}" stroke-width="{style.frame_width}">'
+                f'<g stroke={frame_color} stroke-width="{style.frame_width}">'
                 f"{''.join(spokes)}</g>",
-                f'<g stroke="{grid_color}" stroke-width="{style.highlight_width}" '
+                f'<g stroke={grid_color} stroke-width="{style.highlight_width}" '
                 f'stroke-dasharray="{style.highlight_dash}">{"".join(outline)}</g>',
                 "</g>",
-                f'<g font-family="{escape(style.font_family, {chr(34): "&quot;"})}" '
-                f'fill="{escape(style.text_color)}">{legend_svg}{labels_svg}</g>',
+                f"<g font-family={_attribute(style.font_family)} "
+                f"fill={_attribute(style.text_color)}>{legend_svg}{labels_svg}</g>",
                 "</svg>",
                 "",
             ]
@@ -574,7 +589,7 @@ class Hoop:
             "w", suffix=".svg", delete=False, encoding="utf-8"
         ) as file:
             file.write(self.to_svg(width=width, height=height, legend=legend))
-        webbrowser.open(f"file://{file.name}")
+        webbrowser.open(pathlib.Path(file.name).as_uri())
 
     def save(
         self,

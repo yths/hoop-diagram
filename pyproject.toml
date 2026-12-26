@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hoop-diagram"
-dynamic = ["version"]
+version = "0.1.0"
 authors = [
     { name="Yannik T. H. Schelske", email="yannik@yths.de" },
 ]
@@ -42,9 +42,6 @@ Homepage = "https://github.com/yths/hoop-diagram"
 Issues = "https://github.com/yths/hoop-diagram/issues"
 Changelog = "https://github.com/yths/hoop-diagram/blob/main/CHANGELOG.md"
 
-[tool.setuptools.dynamic]
-version = { attr = "hoop_diagram.__version__" }
-
 [tool.setuptools.package-data]
 hoop_diagram = ["py.typed"]
 
@@ -71,6 +68,7 @@ convention = "pep257"
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["D"]
+"release.py" = ["D103"]
 "src/hoop_diagram/visualize.py" = ["D103"]
 
 [tool.mypy]

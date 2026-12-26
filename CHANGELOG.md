@@ -13,7 +13,7 @@ All notable changes to this project are documented in this file. The format is b
 * `Style` to configure colors and geometry
 * `to_svg` returns the diagram as a string, diagrams are displayed in Jupyter notebooks
 * PNG export with the optional dependency CairoSVG, `pip install "hoop-diagram[png]"`
-* `hoop_diagram.Hoop` and `hoop_diagram.__version__`
+* `hoop_diagram.Hoop`, `hoop_diagram.Style` and `hoop_diagram.__version__`
 * type hints and `py.typed` marker
 * tests, linting, type checking and continuous integration
 
@@ -25,7 +25,7 @@ All notable changes to this project are documented in this file. The format is b
 * the diagram stays circular on non-square canvases
 * `show` opens the SVG in the default viewer instead of an image window
 * adjacent sectors of a hoop are drawn as a single arc
-* Python 3.10 or later is supported, previously 3.12 or later
+* Python 3.10 or later is supported, previously 3.14 or later
 * empty input raises `ValueError`
 * highlighting an unknown element or set raises `ValueError` instead of being ignored
 * an element and a set can be highlighted at the same time
@@ -39,5 +39,5 @@ All notable changes to this project are documented in this file. The format is b
 * `hoop_diagram.visualize` is available after `import hoop_diagram`
 * importing no longer fails in Jupyter or pytest
 
-## [0.0.4]
-* last release before this changelog was started
+## [0.0.7] and earlier
+* releases before this changelog was started

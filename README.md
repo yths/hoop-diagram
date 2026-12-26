@@ -1,7 +1,7 @@
 # Hoop Diagram
 Visualize set intersections as a circular diagram.
 
-![Hoop diagram of the interests of seven people](assets/named.svg)
+![Hoop diagram of the interests of seven people](https://raw.githubusercontent.com/yths/hoop-diagram/main/assets/named.svg)
 
 A hoop diagram shows which elements a collection of sets has in common:
 * every **set** is a **sector** of the circle, drawn clockwise from 12 o'clock
@@ -39,7 +39,7 @@ diagram = hoop_diagram.Hoop(sets=[{1, 2}, {3, 4}, {1, 3, 5}, {1, 5}])
 diagram.show()  # open a preview
 diagram.save("diagram.svg")  # write a file
 ```
-![Hoop diagram of four sets](assets/standard.svg)
+![Hoop diagram of four sets](https://raw.githubusercontent.com/yths/hoop-diagram/main/assets/standard.svg)
 
 The first set `{1, 2}` is the sector from 12 to 3 o'clock, which contains the hoops of the elements 1 and 2. Elements can be any hashable Python objects, such as numbers or strings.
 
@@ -77,7 +77,7 @@ diagram = hoop_diagram.Hoop(sets=[{1, 2}, {3, 4}, {1, 3, 5}, {1, 5}])
 ```
 | `diagram.highlight_element(5)` | `diagram.highlight_set({1, 2})` | both |
 |---|---|---|
-| ![Highlighted element](assets/highlighted_element.svg) | ![Highlighted set](assets/highlighted_set.svg) | ![Highlighted element and set](assets/highlighted_both.svg) |
+| ![Highlighted element](https://raw.githubusercontent.com/yths/hoop-diagram/main/assets/highlighted_element.svg) | ![Highlighted set](https://raw.githubusercontent.com/yths/hoop-diagram/main/assets/highlighted_set.svg) | ![Highlighted element and set](https://raw.githubusercontent.com/yths/hoop-diagram/main/assets/highlighted_both.svg) |
 
 A set is selected by its value, by its name, or by its position in the list of sets. Use the name or the position if the same set occurs more than once:
 ```python
@@ -94,9 +94,9 @@ The order of hoops and sectors can be changed after the diagram was created. The
 | | |
 |---|---|
 | `diagram.bring_to_outside("cars")` moves the hoop of an element to the outside. | `diagram.make_continuous("dogs")` brings the sets that contain an element together, starting at 12 o'clock, so that its hoop is a single line. |
-| ![Hoop of cars on the outside](assets/outside.svg) | ![Hoop of dogs as a single line](assets/continuous.svg) |
+| ![Hoop of cars on the outside](https://raw.githubusercontent.com/yths/hoop-diagram/main/assets/outside.svg) | ![Hoop of dogs as a single line](https://raw.githubusercontent.com/yths/hoop-diagram/main/assets/continuous.svg) |
 | `diagram.rotate()` rotates clockwise by one sector, `diagram.rotate(-1)` anticlockwise, `diagram.rotate(3)` by three sectors. | `diagram.minimize_line_breaks()` reorders the sets so that the hoops are interrupted as rarely as possible. The set at 12 o'clock stays in place. |
-| ![Diagram rotated by one sector](assets/rotated.svg) | ![Diagram with minimized line breaks](assets/minimized.svg) |
+| ![Diagram rotated by one sector](https://raw.githubusercontent.com/yths/hoop-diagram/main/assets/rotated.svg) | ![Diagram with minimized line breaks](https://raw.githubusercontent.com/yths/hoop-diagram/main/assets/minimized.svg) |
 
 The operations can be combined, and `diagram.reset()` restores the original order. Highlights are kept when the order changes.
 
@@ -133,7 +133,7 @@ style = hoop_diagram.Style(
 )
 diagram = hoop_diagram.Hoop(interests, style=style)
 ```
-![Diagram with a custom style](assets/styled.svg)
+![Diagram with a custom style](https://raw.githubusercontent.com/yths/hoop-diagram/main/assets/styled.svg)
 
 | Option | Default | Description |
 |---|---|---|
@@ -178,4 +178,4 @@ A diagram needs at least one non-empty set, otherwise a `ValueError` is raised.
 * [Peter Rodgers, Peter Chapman, Andrew Blake, Martin Nöllenburg, Markus Wallinger, & Alexander Dobler. (2024). Hoop Diagrams: A Set Visualization Method.](https://arxiv.org/abs/2406.13260)
 
 ## License
-Released under the [MIT License](LICENSE.md). Changes are recorded in the [changelog](CHANGELOG.md).
+Released under the [MIT License](https://github.com/yths/hoop-diagram/blob/main/LICENSE.md). Changes are recorded in the [changelog](https://github.com/yths/hoop-diagram/blob/main/CHANGELOG.md).
